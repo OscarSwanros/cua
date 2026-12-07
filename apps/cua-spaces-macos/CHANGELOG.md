@@ -1,5 +1,205 @@
 # Changelog
 
+## [0.41.59](https://github.com/trycua/cua/compare/cua-spaces-v0.41.58...cua-spaces-v0.41.59) (2026-12-05)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.16 in Cua Spaces ([#9220](https://github.com/trycua/cua/issues/9220)) ([87591f2](https://github.com/trycua/cua/commit/87591f22d0ca7b1aaa12e388effc103d9bb589ce))
+
+## [0.41.58](https://github.com/trycua/cua/compare/cua-spaces-v0.41.57...cua-spaces-v0.41.58) (2026-12-05)
+
+
+### Performance Improvements
+
+* **cua-vmm:** ask the engine host what nftables supports once, not on every create ([#9216](https://github.com/trycua/cua/issues/9216)) ([3f3a48a](https://github.com/trycua/cua/commit/3f3a48aa6c7252713f456f7c69c16786ed3bf434))
+
+## [0.41.57](https://github.com/trycua/cua/compare/cua-spaces-v0.41.56...cua-spaces-v0.41.57) (2026-12-05)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.73.1 in Cua Spaces ([#9207](https://github.com/trycua/cua/issues/9207)) ([425ad52](https://github.com/trycua/cua/commit/425ad526dd812ea49e3447dcb2b2136f379aa4d5))
+
+## [0.41.56](https://github.com/trycua/cua/compare/cua-spaces-v0.41.55...cua-spaces-v0.41.56) (2026-12-05)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.15 in Cua Spaces ([#9212](https://github.com/trycua/cua/issues/9212)) ([8137e8d](https://github.com/trycua/cua/commit/8137e8d358ce883ea53c9faf15d8617be4def874))
+
+## [0.41.55](https://github.com/trycua/cua/compare/cua-spaces-v0.41.54...cua-spaces-v0.41.55) (2026-12-05)
+
+
+### Bug Fixes
+
+* **cua-vmm:** a fork of a memory checkpoint keeps the source's mounts ([#9202](https://github.com/trycua/cua/issues/9202)) ([faddc0f](https://github.com/trycua/cua/commit/faddc0f018c69153da0f01eb3f339f2d3f70fd0d))
+
+## [0.41.54](https://github.com/trycua/cua/compare/cua-spaces-v0.41.53...cua-spaces-v0.41.54) (2026-12-04)
+
+
+### Bug Fixes
+
+* **spaces:** keep a container Space's files across stop and start, with files: keep | discard ([#9195](https://github.com/trycua/cua/issues/9195)) ([8d05201](https://github.com/trycua/cua/commit/8d052010372eedbc860172c87f88fbd0e81ed13e))
+
+## [0.41.53](https://github.com/trycua/cua/compare/cua-spaces-v0.41.52...cua-spaces-v0.41.53) (2026-12-03)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.73.0 in Cua Spaces ([#9165](https://github.com/trycua/cua/issues/9165)) ([7ed142d](https://github.com/trycua/cua/commit/7ed142dc984db26fe6a0f6ffcb12c678e015c29d))
+
+## [0.41.52](https://github.com/trycua/cua/compare/cua-spaces-v0.41.51...cua-spaces-v0.41.52) (2026-12-03)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.13 in Cua Spaces ([#9166](https://github.com/trycua/cua/issues/9166)) ([9a49284](https://github.com/trycua/cua/commit/9a492848867b4a25f468176e2e231e7485d3bed6))
+
+## [0.41.51](https://github.com/trycua/cua/compare/cua-spaces-v0.41.50...cua-spaces-v0.41.51) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cua-cli:** read a Space's console log from the engine it runs on ([#9160](https://github.com/trycua/cua/issues/9160)) ([cf2a865](https://github.com/trycua/cua/commit/cf2a865102f89b26aef0674fea1065edbf4b8a91)), closes [#8554](https://github.com/trycua/cua/issues/8554)
+* **cua-daemon:** keep a stored Space's sharing and durable name in ListSpaces and GetSpace ([#9156](https://github.com/trycua/cua/issues/9156)) ([a90b656](https://github.com/trycua/cua/commit/a90b65685d5fa200336cc1334374ebe1060f718d)), closes [#8689](https://github.com/trycua/cua/issues/8689)
+* **cua-spaces-cluster:** do not dial idle draining direct hosts before the first discovery ([#9158](https://github.com/trycua/cua/issues/9158)) ([ef1df82](https://github.com/trycua/cua/commit/ef1df827417965e6b19930898eb71ba7730f9afa)), closes [#8811](https://github.com/trycua/cua/issues/8811)
+* **cua-spaces:** register a relay /m/&lt;id&gt; URL as its own Space ([#9157](https://github.com/trycua/cua/issues/9157)) ([cf2eaa9](https://github.com/trycua/cua/commit/cf2eaa92d6820a087efed0135af007a92ddb791b)), closes [#8688](https://github.com/trycua/cua/issues/8688)
+* **cua-vmm:** let the localhost preset reach a host alias inside another tree's subnet ([#9159](https://github.com/trycua/cua/issues/9159)) ([1bef6dc](https://github.com/trycua/cua/commit/1bef6dc9548e9320a938b2a7ca9d4d221b87ede3)), closes [#8551](https://github.com/trycua/cua/issues/8551)
+
+## [0.41.50](https://github.com/trycua/cua/compare/cua-spaces-v0.41.49...cua-spaces-v0.41.50) (2026-12-02)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.12 in Cua Spaces ([#9133](https://github.com/trycua/cua/issues/9133)) ([b8d8a99](https://github.com/trycua/cua/commit/b8d8a9943fdd0449d60e207e1d3487970d083da9))
+
+## [0.41.49](https://github.com/trycua/cua/compare/cua-spaces-v0.41.48...cua-spaces-v0.41.49) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** patch node-tar and ws CVEs ([#9094](https://github.com/trycua/cua/issues/9094)) ([6dbad6a](https://github.com/trycua/cua/commit/6dbad6affa498d9408eceb1a33bb56f99742a7b2))
+
+## [0.41.48](https://github.com/trycua/cua/compare/cua-spaces-v0.41.47...cua-spaces-v0.41.48) (2026-12-02)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.71.1 in Cua Spaces ([#9067](https://github.com/trycua/cua/issues/9067)) ([52b3e07](https://github.com/trycua/cua/commit/52b3e07842df5c92ccdd48adee21cde167c368b7))
+
+## [0.41.47](https://github.com/trycua/cua/compare/cua-spaces-v0.41.46...cua-spaces-v0.41.47) (2026-12-02)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.71.0 in Cua Spaces ([#9061](https://github.com/trycua/cua/issues/9061)) ([c489d70](https://github.com/trycua/cua/commit/c489d700cbf39d6ebfbaa90707978832df35e716))
+
+## [0.41.46](https://github.com/trycua/cua/compare/cua-spaces-v0.41.45...cua-spaces-v0.41.46) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.70.7 in Cua Spaces ([#9040](https://github.com/trycua/cua/issues/9040)) ([ed12f42](https://github.com/trycua/cua/commit/ed12f429d5e2e615bcdf6fe0b5a6079d986bc31a))
+
+## [0.41.45](https://github.com/trycua/cua/compare/cua-spaces-v0.41.44...cua-spaces-v0.41.45) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.70.6 in Cua Spaces ([#9024](https://github.com/trycua/cua/issues/9024)) ([3843d43](https://github.com/trycua/cua/commit/3843d43ffb5d5509278fd2df1753215b1950d480))
+
+## [0.41.44](https://github.com/trycua/cua/compare/cua-spaces-v0.41.43...cua-spaces-v0.41.44) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.11 in Cua Spaces ([#9014](https://github.com/trycua/cua/issues/9014)) ([870692d](https://github.com/trycua/cua/commit/870692d7bd4f3ac3199d7982aa2dac12b3e04b3d))
+
+## [0.41.43](https://github.com/trycua/cua/compare/cua-spaces-v0.41.42...cua-spaces-v0.41.43) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.70.5 in Cua Spaces ([#8953](https://github.com/trycua/cua/issues/8953)) ([ae48261](https://github.com/trycua/cua/commit/ae482616f98007fe9d895b9bdd8a47e580bce7a2))
+
+## [0.41.42](https://github.com/trycua/cua/compare/cua-spaces-v0.41.41...cua-spaces-v0.41.42) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn to 7.1.2 (CVE-2026-137199) ([#8997](https://github.com/trycua/cua/issues/8997)) ([f3d8a3f](https://github.com/trycua/cua/commit/f3d8a3fbb89d0475ae24bdfa70ce6a9bb70155bb))
+
+## [0.41.41](https://github.com/trycua/cua/compare/cua-spaces-v0.41.40...cua-spaces-v0.41.41) (2026-12-01)
+
+
+### Bug Fixes
+
+* **cua-sdk:** route Spaces media WebSockets through the HTTP proxy ([#8981](https://github.com/trycua/cua/issues/8981)) ([7585f27](https://github.com/trycua/cua/commit/7585f27c84447d683fd3c491693f85fcee185820))
+
+## [0.41.40](https://github.com/trycua/cua/compare/cua-spaces-v0.41.39...cua-spaces-v0.41.40) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.9 in Cua Spaces ([#8979](https://github.com/trycua/cua/issues/8979)) ([dc281f1](https://github.com/trycua/cua/commit/dc281f1a3590f0b61f7623bb940826f0f97633c6))
+
+## [0.41.39](https://github.com/trycua/cua/compare/cua-spaces-v0.41.38...cua-spaces-v0.41.39) (2026-12-01)
+
+
+### Bug Fixes
+
+* **spaces:** release keys the viewer holds on a Space when it loses focus ([#8954](https://github.com/trycua/cua/issues/8954)) ([5fe8e7e](https://github.com/trycua/cua/commit/5fe8e7e631021a3c17dbe225c0ee0ce028256173))
+
+## [0.41.38](https://github.com/trycua/cua/compare/cua-spaces-v0.41.37...cua-spaces-v0.41.38) (2026-12-01)
+
+
+### Bug Fixes
+
+* **cua-driver:** keep window ids above 2^53 exact over MCP ([#8942](https://github.com/trycua/cua/issues/8942)) ([5b66639](https://github.com/trycua/cua/commit/5b66639230c5d7680707ec24b8515ed272aeb12d))
+
+## [0.41.37](https://github.com/trycua/cua/compare/cua-spaces-v0.41.36...cua-spaces-v0.41.37) (2026-11-30)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.69.2 in Cua Spaces ([#8926](https://github.com/trycua/cua/issues/8926)) ([4931e1c](https://github.com/trycua/cua/commit/4931e1c468831c0bac75d95bfd69d6d09a27c86d))
+
+## [0.41.36](https://github.com/trycua/cua/compare/cua-spaces-v0.41.35...cua-spaces-v0.41.36) (2026-11-30)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle Cua Driver 0.69.0 in Cua Spaces ([#8889](https://github.com/trycua/cua/issues/8889)) ([48cfabf](https://github.com/trycua/cua/commit/48cfabf79af2622fb662f3b4ede189fc0627fd0f))
+
+## [0.41.35](https://github.com/trycua/cua/compare/cua-spaces-v0.41.34...cua-spaces-v0.41.35) (2026-11-29)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.7 in Cua Spaces ([#8886](https://github.com/trycua/cua/issues/8886)) ([56134ff](https://github.com/trycua/cua/commit/56134ff4c9d6719bda46d91ad001e87a8dd828cb))
+
+## [0.41.34](https://github.com/trycua/cua/compare/cua-spaces-v0.41.33...cua-spaces-v0.41.34) (2026-11-29)
+
+
+### Bug Fixes
+
+* **spaces-macos:** bundle cua 0.31.6 in Cua Spaces ([#8881](https://github.com/trycua/cua/issues/8881)) ([d80ab40](https://github.com/trycua/cua/commit/d80ab40a78b3e418760426a74557520316a73e1c))
+
+## [0.41.33](https://github.com/trycua/cua/compare/cua-spaces-v0.41.32...cua-spaces-v0.41.33) (2026-11-29)
+
+
+### Bug Fixes
+
+* **host:** roll back a first host setup that fails after registering ([#8879](https://github.com/trycua/cua/issues/8879)) ([e6c9f3c](https://github.com/trycua/cua/commit/e6c9f3cee5ae8eaff74909def7b0bad8c1cdc46d))
+
+## [0.41.32](https://github.com/trycua/cua/compare/cua-spaces-v0.41.31...cua-spaces-v0.41.32) (2026-11-29)
+
+
+### Bug Fixes
+
+* **cli:** warn when the default cua do target is an offline computer ([#8875](https://github.com/trycua/cua/issues/8875)) ([e47323d](https://github.com/trycua/cua/commit/e47323d19076ecb9120900d848860bdf1b7ed8eb))
+
 ## [0.41.31](https://github.com/trycua/cua/compare/cua-spaces-v0.41.30...cua-spaces-v0.41.31) (2026-11-29)
 
 
