@@ -23,6 +23,11 @@
 //! * a dialog (subrole `AXApplicationDialog` or `AXApplicationAlertDialog`):
 //!   ARIA `dialog`, which is how a date picker shows its calendar grid.
 //!
+//! A dialog can hold any content, not only items. A generic `AXGroup` that
+//! advertises `AXPress` there is a surface whose click handler may read the
+//! click's coordinates, such as a scheduling app's time grid inside a modal,
+//! so it keeps the pixel click. An `AXPress` on it would click its center.
+//!
 //! A table or grid outside a dialog is not a popup: a data table's cells and
 //! links keep the pixel click. The page's focused element would say which
 //! control opened the popup, but a background browser does not name its DOM
@@ -107,7 +112,10 @@ pub(crate) fn popup_item_index(path: &[PathNode]) -> Option<usize> {
             None if is_text_entry(&node.role) => return None,
             None if node.presses => item = Some(index),
             None => {}
-            Some(_) if is_popup(node) => return item,
+            Some(found) if is_popup(node) => {
+                let surface = is_dialog(node) && path[found].role == "AXGroup";
+                return (!surface).then_some(found);
+            }
             Some(_) => {}
         }
     }
@@ -133,11 +141,15 @@ fn is_popup(node: &PathNode) -> bool {
     match node.role.as_str() {
         "AXMenu" | "AXComboBox" => true,
         "AXList" => !matches!(subrole, Some("AXContentList" | "AXDescriptionList")),
-        _ => matches!(
-            subrole,
-            Some("AXApplicationDialog" | "AXApplicationAlertDialog")
-        ),
+        _ => is_dialog(node),
     }
+}
+
+fn is_dialog(node: &PathNode) -> bool {
+    matches!(
+        node.subrole.as_deref(),
+        Some("AXApplicationDialog" | "AXApplicationAlertDialog")
+    )
 }
 
 #[cfg(test)]
@@ -191,6 +203,23 @@ mod tests {
             with_subrole("AXGroup", "AXApplicationAlertDialog"),
         ];
         assert_eq!(popup_item_index(&alert), Some(0));
+    }
+
+    #[test]
+    fn a_generic_group_in_a_dialog_keeps_the_pixel_click() {
+        // A time grid in a modal: the grid's clickable container, whose
+        // empty cells have no element of their own, on its own or inside
+        // the grid's table.
+        assert_eq!(popup_item_index(&[node("AXGroup", true), dialog()]), None);
+        let grid = [
+            node("AXGroup", true),
+            node("AXCell", false),
+            node("AXRow", false),
+            node("AXTable", false),
+            node("AXGroup", false),
+            dialog(),
+        ];
+        assert_eq!(popup_item_index(&grid), None);
     }
 
     #[test]
