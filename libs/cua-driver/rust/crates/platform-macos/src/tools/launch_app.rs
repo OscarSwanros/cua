@@ -234,6 +234,11 @@ impl Tool for LaunchAppTool {
         // upgrade happens AFTER the blocking call returns (back on the
         // async runtime), then we sleep holding the targeted lease.
         let launch_result = tokio::task::spawn_blocking(move || {
+            let named = if creates_new_instance && bundle_id.as_deref() == Some(CHROME) {
+                ChromeWindow::before_launch(&additional_arguments)
+            } else {
+                None
+            };
             let pid = if let Some(ref bid) = bundle_id {
                 if urls.is_empty()
                     && additional_arguments.is_empty()
@@ -271,7 +276,7 @@ impl Tool for LaunchAppTool {
 
             // Retry loop: LaunchServices returns before WindowServer has
             // registered the new windows. Poll up to 5x100ms.
-            let windows = resolve_windows_for_pid(pid);
+            let (pid, windows) = resolve_launch_windows(pid, named.as_ref());
 
             let app_info: Option<crate::apps::AppInfo> = {
                 let apps = crate::apps::list_running_apps();
@@ -533,20 +538,100 @@ fn protected_host_launch_refusal() -> ToolResult {
 
 // ── Blocking helpers ──────────────────────────────────────────────────────────
 
-fn resolve_windows_for_pid(pid: i32) -> Vec<crate::windows::WindowInfo> {
+const CHROME: &str = "com.google.Chrome";
+
+// LaunchServices can start a transient Chrome process which hands its argv
+// to the running browser and exits. Only a new, uniquely named window can
+// identify the recipient. A pre-existing window is never a launch result.
+struct ChromeWindow<'a> {
+    name: &'a str,
+    owner: i32,
+    previous: Vec<u32>,
+}
+
+impl<'a> ChromeWindow<'a> {
+    fn before_launch(args: &'a [String]) -> Option<Self> {
+        let flags = args.iter().take_while(|arg| *arg != "--");
+        if !flags.clone().any(|arg| arg == "--new-window") {
+            return None;
+        }
+        let mut names = flags.filter_map(|arg| arg.strip_prefix("--window-name="));
+        let name = names.next()?;
+        if name.is_empty() || names.next().is_some() {
+            return None;
+        }
+
+        let mut browsers = crate::apps::list_running_apps()
+            .into_iter()
+            .filter(|app| app.bundle_id.as_deref() == Some(CHROME));
+        let owner = browsers.next()?.pid;
+        if browsers.next().is_some() {
+            return None;
+        }
+        let before = crate::windows::pid_windows_with_space_snapshot(owner, false).windows;
+        if before.iter().any(|w| w.title == name) {
+            return None;
+        }
+        Some(Self {
+            name,
+            owner,
+            previous: before.into_iter().map(|w| w.window_id).collect(),
+        })
+    }
+
+    fn recipient(&self, launched: i32) -> Option<crate::windows::WindowInfo> {
+        // Signal zero sends nothing. A permission error is not proof of exit.
+        if launched <= 0
+            || launched == self.owner
+            || unsafe { libc::kill(launched, 0) } == 0
+            || std::io::Error::last_os_error().raw_os_error() != Some(libc::ESRCH)
+            || crate::apps::bundle_id_for_pid(self.owner).as_deref() != Some(CHROME)
+        {
+            return None;
+        }
+        self.new_window(crate::windows::pid_windows_with_space_snapshot(self.owner, false).windows)
+    }
+
+    fn new_window(
+        &self,
+        windows: Vec<crate::windows::WindowInfo>,
+    ) -> Option<crate::windows::WindowInfo> {
+        let mut matches = windows.into_iter().filter(|w| w.title == self.name);
+        let w = matches.next()?;
+        (matches.next().is_none()
+            && w.pid == self.owner
+            && w.window_id != 0
+            && !self.previous.contains(&w.window_id)
+            && w.layer == 0
+            && w.is_on_screen
+            && w.bounds.width > 1.0
+            && w.bounds.height > 1.0)
+            .then_some(w)
+    }
+}
+
+fn resolve_launch_windows(
+    pid: i32,
+    named: Option<&ChromeWindow<'_>>,
+) -> (i32, Vec<crate::windows::WindowInfo>) {
     for attempt in 0..5 {
         let mut found = crate::windows::pid_windows_with_space_snapshot(pid, false).windows;
         found.retain(|w| w.bounds.width > 1.0 && w.bounds.height > 1.0);
         crate::windows::prefer_layer0(&mut found);
         if !found.is_empty() {
             rank_launch_windows(&mut found);
-            return found;
+            return (pid, found);
+        }
+        // Use the actual owner for both the response and the existing focus
+        // guard. Only a relaunch of the prior frontmost app avoids the wait.
+        if let Some(window) = named.and_then(|request| request.recipient(pid)) {
+            return (window.pid, vec![window]);
         }
         if attempt < 4 {
             std::thread::sleep(std::time::Duration::from_millis(100));
         }
     }
-    vec![]
+    (pid, vec![])
 }
 
 fn rank_launch_windows(windows: &mut [crate::windows::WindowInfo]) {
@@ -809,6 +894,29 @@ mod tests {
             on_current_space: None,
             space_ids: None,
         }
+    }
+
+    #[test]
+    fn chrome_handoff_resolves_only_one_new_named_window_of_the_existing_browser() {
+        let request = super::ChromeWindow {
+            owner: 42,
+            name: "job-123",
+            previous: vec![1],
+        };
+        let mut target = window(2, request.name, 1280.0, 820.0);
+        let old = window(1, "other work", 1280.0, 820.0);
+        let selected = request.new_window(vec![old, target.clone()]).unwrap();
+        assert_eq!((selected.pid, selected.window_id), (42, 2));
+
+        let another = window(3, request.name, 1280.0, 820.0);
+        assert!(request.new_window(vec![target.clone(), another]).is_none());
+        for (id, title, pid) in [(1, "job-123", 42), (2, "job-1234", 42), (2, "job-123", 7)] {
+            let mut other = window(id, title, 1280.0, 820.0);
+            other.pid = pid;
+            assert!(request.new_window(vec![other]).is_none());
+        }
+        target.is_on_screen = false;
+        assert!(request.new_window(vec![target]).is_none());
     }
 
     #[test]
