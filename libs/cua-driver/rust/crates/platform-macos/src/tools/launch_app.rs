@@ -561,10 +561,10 @@ impl<'a> ChromeWindow<'a> {
             return None;
         }
 
-        let mut browsers = crate::apps::list_running_apps()
-            .into_iter()
-            .filter(|app| app.bundle_id.as_deref() == Some(CHROME));
-        let owner = browsers.next()?.pid;
+        // Use the same live bundle lookup as LaunchServices reconciliation.
+        // The user-facing app list can show just the transient launcher.
+        let mut browsers = crate::apps::nsworkspace::running_pids_for_bundle(CHROME).into_iter();
+        let owner = browsers.next()?;
         if browsers.next().is_some() {
             return None;
         }
